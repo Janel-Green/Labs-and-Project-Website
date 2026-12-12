@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Janel's Streaming Recommendations</title>
+<style>
+    body{
+        background-color: #141414;
+        color: white;
+        font-family: Arial, sans-serif;
+        text-align: center;
+    }
+    h1{
+        color: #e50914;
+    }
+    .login-container{
+        background-color: #292929;
+        padding: 25px;
+        border-radius: 12px;
+        max-width: 400px;
+        margin: 85px auto;
+    }
+    label{
+        display: block;
+        text-align: left;
+        margin-top: 20px;
+    }
+    input{
+        width: 100%;
+        padding: 10px;
+        margin-top: 5px;
+        border-radius: 5px;
+        border: none;
+        box-sizing: border-box;
+    }
+    button{
+        background-color: #e50914;
+        color: white;
+        padding: 15px;
+        border: none;
+        border-radius: 5px;
+        width: 100%;
+        cursor: pointer;
+        margin-top: 20px;
+    }
+    button:hover{
+        background-color: #b0060f;
+    }
+    #message{
+        color: red;
+    }
+</style>
+</head>
+<body>
+    <h1>Janel's Streaming Recommendations</h1>
+    <div class="login-container">
+        <h2>My Watchlist Login</h2>
+        <p>Log in or create an account to access your personal watchlist.</p>
+        <form>
+        <label for="email">Email:</label>
+        <input type="email" id="email">
+
+        <br><br>
+
+        <label for="password">Password</label>
+        <input type="password" id="password">
+
+        <br><br>
+
+        <button type="button" id="log">Log in</button>
+        <br><br>
+        <button type="button" id="register">Create An Account</button>
+        </form>
+
+        <p id="message"></p>
+    </div>
+    <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
+    <!-- Handles user login -->
+    <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js"></script>
+    <script>
+        // Firebase configuration
+        const firebaseConfig = {
+        apiKey: "AIzaSyCVdSDCqbDCtuxYXOMpogmdbAwhnuer1io",
+        authDomain: "streaming-watchlist-1e76c.firebaseapp.com",
+        projectId: "streaming-watchlist-1e76c",
+        storageBucket: "streaming-watchlist-1e76c.firebasestorage.app",
+        messagingSenderId: "696016087783",
+        appId: "1:696016087783:web:e02edd3555bbcf15041042"
+        };
+    
+
+        // Connect to Firebase
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth()
+
+        const email = document.getElementById('email');
+        const password = document.getElementById('password');
+        const log = document.getElementById('log');
+        const register = document.getElementById('register');
+        const message = document.getElementById('message');
+        // Login as existing user
+        log.addEventListener('click', async function() {
+            try {
+                await auth.signInWithEmailAndPassword(
+                    email.value.trim(), password.value);
+                window.location.href = "watchlist.html";
+            } catch (error) {
+                message.textContent = "Login failed. Check your details.";
+            }
+        });
+        // Register a new user
+        register.addEventListener('click', async function() {
+            try {
+                await auth.createUserWithEmailAndPassword(
+                    email.value.trim(), password.value);
+                window.location.href = "watchlist.html";
+            } catch (error) {
+                message.textContent = error.message;
+            }
+        });
+    </script>
+
+</body>
+</html>

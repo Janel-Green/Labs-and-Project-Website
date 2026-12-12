@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Watchlist - Janel's Streaming Recommendations</title>
+    <style>
+        body{
+        margin: 0;
+        background-color: black;
+        color: white;
+        font-family: Arial, sans-serif;}
+        header{
+        background-color: black;
+        padding: 20px;
+        position: relative;}
+        h1{
+        color: red;
+        font-family: Georgia, serif;}
+        nav{
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;}
+        nav a{
+        color: white;
+        text-decoration: none;}
+        nav a:hover{
+        color: red;}
+        main{
+        padding: 20px;}
+        footer{
+        background-color: black;
+        color: white;
+        text-align: center;
+        padding: 20px;}
+        .watchlist-intro{
+            background-color: #242424;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;}
+        .watchlist-intro h2{
+            color: red;
+            font-size: 25px;}
+        .watchlist-form{
+            background-color: #242424;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        .watchlist-form h2{
+            color: red;
+        }
+        .watchlist-form label{
+            display: block;
+            margin-bottom: 10px;
+        }
+        .watchlist-form input,
+        .watchlist-form select{
+            display: block;
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            box-sizing: border-box;
+        }
+        .watchlist-form button{
+            background-color: red;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+        .watchlist-form button:hover{
+            background-color: #b30000;
+        }
+        .my-watchlist{
+            background-color: #242424;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+        .my-watchlist h2{
+            color: red;
+        }
+        .my-watchlist input,
+        .my-watchlist select{
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+        }
+        .watchlist-entry{
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background-color: #1a1a1a;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+        .watchlist-entry img{
+            width: 160px;
+            height: 190px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+        .watchlist-entry h3{
+            color: red;
+            margin: 0;
+        }
+        .watchlist-entry button{
+            background-color: #b30000;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+        .watchlist-entry button:hover{
+            background-color: red;
+        }
+        .watchlist-summary{
+            background-color: #242424;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        .watchlist-summary h2{
+            color: red;
+        }
+        .summary-container{
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .summary-container div{
+            background-color: #1a1a1a;
+            padding: 20px;
+            border-radius: 12px;
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+        }
+        .summary-container h3{
+            color: red;
+            margin: 0 0 10px 0;
+        }
+        .summary-container p{
+            margin: 0;
+            font-size: 25px;
+            font-weight: bold;
+        }
+        #logout{
+            background-color: #e50914;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        #logout:hover{
+            background-color: #b0060f;
+        }
+    </style>
+</head>
+<body>
+    <!-- Website Header and Website Navigation -->
+    <header>
+        <h1>Janel's Streaming Recommendations</h1>
+        <nav aria-label="Main Navigation">
+            <a href="index.html">Home</a>
+            <a href="reviews.html">Reviews</a>
+            <a href="genres.html">Genres</a>
+            <a href="streaming.html">Streaming Services</a>
+            <a href="about.html">About</a>
+            <a href="watchlist.html">My Watchlist</a>
+            <button type="button" id="logout">Log Out</button>
+        </nav>
+    </header>
+    <!-- Main Watchlist Content -->
+    <main>
+        <section class="watchlist-intro">
+            <h2>My Movie and TV Show Watchlist</h2>
+            <p>Keep record keep of movies and TV shows you want to watch, are currently watching, or have completed. You can also filter and search your watchlist to find specific entries quickly.</p>
+        </section>
+         <!--My Watchlist Summary-->
+         <section class="watchlist-summary">
+            <h2>My Watchlist Summary</h2>
+            <div class="summary-container">
+                <div>
+                    <h3>Total Movies and Shows</h3>
+                    <p id="total-Count">2</p>
+                </div>
+                <div>
+                    <h3>Want to Watch</h3>
+                    <p id="want-Count">0</p>
+                </div>
+                <div>
+                    <h3>Currently Watching</h3>
+                    <p id="watching-Count">1</p>
+                </div>
+                <div>
+                    <h3>Completed</h3>
+                    <p id="complete-Count">1</p>
+                </div>
+            </div>
+         </section>
+        <section class="watchlist-form">
+            <h2>Add a Movie or TV Show to My Watchlist</h2>
+            <form id="watchlist-Form" novalidate>
+                <label for="title">Movie or Show Title:</label>
+                <input type="text" id="title" name="title" placeholder="Enter movie or show title" required>
+                <label for="type">Type:</label>
+                <select id="type" name="type" required>
+                    <option value="">Select Type</option>
+                    <option value="movie">Movie</option>
+                    <option value="show">TV Show</option>
+                </select>
+                <label for="genre">Genre:</label>
+                <select id="genre" name="genre" required>
+                    <option value="">Select Genre</option>
+                    <option value="comedy">Comedy</option>
+                    <option value="drama">Drama</option>
+                    <option value="horror">Horror</option>
+                    <option value="romance">Romance</option>
+                    <option value="action">Action</option>
+                    <option value="reality">Reality TV</option>
+                    <option value="animation">Animation</option>
+                    <option value="other">Other</option>
+                </select>
+                <label for="status">Watch Status:</label>
+                <select id="status" name="status" required>
+                    <option value="">Select Status</option>
+                    <option value="want">Want to Watch</option>
+                    <option value="watching">Currently Watching</option>
+                    <option value="completed">Completed</option>
+                </select>
+                <label for="service">Streaming Service:</label>
+                <select id="service" name="service" required>
+                    <option value="">Select Streaming Service</option>
+                    <option value="netflix">Netflix</option>
+                    <option value="hulu">Hulu</option>
+                    <option value="disney">Disney</option>
+                    <option value="peacock">Peacock</option>
+                    <option value="hbo">HBO Max</option>
+                    <option value="prime">Prime Video</option>
+                    <option value="other">Other</option>
+                </select>
+                <button type="submit" id="addButton">Add to Watchlist</button>
+                <p id="message"></p>
+            </form>
+        </section>
+        <!-- Watchlist Section -->
+         <section class="my-watchlist">
+            <h2>My Watchlist</h2>
+            <!--Searching and Filtering the Watchlist-->
+            <label for="search">Search Watchlist:</label>
+            <input type="text" id="search" placeholder="Search for movies or shows...">
+
+            <label for="filter">Filter by Watch Status:</label>
+            <select id="filter">
+                <option value="all">All</option>
+                <option value="want">Want to Watch</option>
+                <option value="watching">Watching</option>
+                <option value="completed">Completed</option>
+            </select>
+            <div id="watchlist-Entries"></div>
+         </section>
+
+    </main>
+
+    <!-- Footer Section for Watchlist Page -->
+    <footer>
+        <p>&copy; 2026 Janel's Streaming Recommendations Website</p>
+        <p>If you love TV shows and movies, this site is for you!</p>
+        <p>All rights reserved.</p>
+    </footer>
+    <script>
+        // JavaScript Code for Watchlist Page
+        const form = document.getElementById('watchlist-Form');
+        const title = document.getElementById('title');
+        const type = document.getElementById('type');
+        const genre = document.getElementById('genre');
+        const status = document.getElementById('status');
+        const service = document.getElementById('service');
+        const message = document.getElementById('message');
+        const watchlistEntries = document.getElementById('watchlist-Entries');
+        let editingEntry = null;
+        const search = document.getElementById('search');
+        const filter = document.getElementById('filter');
+        const totalCount = document.getElementById('total-Count');
+        const wantCount = document.getElementById('want-Count');
+        const watchingCount = document.getElementById('watching-Count');
+        const completeCount = document.getElementById('complete-Count');
+        // Add event listener for form submission and Input Validation
+        form.addEventListener("submit", async function(event) {
+            event.preventDefault();
+            if (!title.value.trim() || !type.value || !genre.value ||
+                !status.value || !service.value) {
+                message.textContent = "Please fill out all fields.";
+                message.style.color = "red";
+                return;
+            }
+            if (editingEntry !== null) {
+                try {
+                    const data = {
+                        title: title.value,
+                        type: type.value,
+                        genre: genre.value,
+                        status: status.value,
+                        service: service.value
+                    };
+
+                    await window.updateFirebaseEntry(editingEntry.dataset.id, data);
+                    updateEntry();
+                    message.textContent = "Entry updated successfully.";
+                } catch (error) {
+                    message.textContent = "Error updating entry.";
+                    message.style.color = "red";
+                    console.error(error);
+                    return;
+                }
+            } else {
+                try {
+                    const data = {
+                    title: title.value,
+                    type: type.value,
+                    genre: genre.value,
+                    status: status.value,
+                    service: service.value
+                    };  
+
+                    const docRef = await window.saveEntry(data);
+                    addEntry(data, docRef.id);
+
+
+                    message.textContent = "Entry added to your watchlist.";
+                } catch (error) {
+                    message.textContent = "Error saving entry to the database.";
+                    message.style.color = "red";
+                    console.error(error);
+                    return;
+                }
+            }
+
+            message.style.color = "green";
+            filterEntries();
+            updateSummaryCounts();
+            form.reset();
+        });
+        // Get the text of a dropdown option
+        function getOptionText(field, value) {
+            for (let i = 0; i < field.options.length; i++) {
+                if (field.options[i].value === value) {
+                    return field.options[i].text;
+                }
+            }
+            return value;
+        }
+        // Create a watchlist entry
+        function addEntry(data, id) {
+            if (!data) {
+                data = {
+                    title: title.value,
+                    type: type.value,
+                    genre: genre.value,
+                    service: service.value,
+                    status: status.value
+                };
+            }
+            const entry = document.createElement('article');
+            entry.className = 'watchlist-entry';
+            if (id) {
+                entry.dataset.id = id;
+            }
+            const details = document.createElement('div');
+            const movieTitle = document.createElement('h3');
+            movieTitle.textContent = data.title;
+            const movieType = document.createElement('p');
+            movieType.textContent = "Type: " + getOptionText(type, data.type);
+            const movieGenre = document.createElement('p');
+            movieGenre.textContent = "Genre: " + getOptionText(genre, data.genre);
+            const movieService = document.createElement('p');
+            movieService.textContent = "Streaming Service: " + getOptionText(service, data.service);
+            const movieStatus = document.createElement('p');
+            movieStatus.textContent = "Watch Status: " + getOptionText(status, data.status);
+            const editButton = document.createElement('button');
+            editButton.textContent = "Edit";
+            editButton.type = "button";
+            const deleteButton = document.createElement('button');
+            deleteButton.textContent = "Delete";
+            deleteButton.type = "button";
+            details.appendChild(movieTitle);
+            details.appendChild(movieType);
+            details.appendChild(movieGenre);
+            details.appendChild(movieService);
+            details.appendChild(movieStatus);
+            details.appendChild(editButton);
+            details.appendChild(deleteButton);
+            entry.appendChild(details);
+            watchlistEntries.appendChild(entry);
+        }
+
+        // Deleting a watchlist entry
+        watchlistEntries.addEventListener("click", async function(event) {
+            if (event.target.textContent === "Delete" && event.target.tagName === "BUTTON") {
+                const entry = event.target.closest(".watchlist-entry");
+                if (confirm("Are you sure you want to delete this entry?")) {
+                    try {
+                        await window.deleteEntry(entry.dataset.id);
+                        entry.remove();
+                        updateSummaryCounts();
+                        message.textContent = "Entry deleted from your watchlist.";
+                        message.style.color = "green";
+                    } catch (error) {
+                        message.textContent = "Error deleting entry.";
+                        message.style.color = "red";
+                        console.error(error);
+                    }
+                }
+            }
+        });
+
+
+        // Editing a watchlist entry
+        watchlistEntries.addEventListener("click", function(event) {
+            if (event.target.textContent === "Edit" && event.target.tagName === "BUTTON") {
+                editingEntry = event.target.closest(".watchlist-entry");
+                const info = editingEntry.querySelectorAll("p");
+                title.value = editingEntry.querySelector("h3").textContent;
+                selectOption(type, info[0].textContent.replace("Type: ", ""));
+                selectOption(genre, info[1].textContent.replace("Genre: ", ""));
+                selectOption(service, info[2].textContent.replace("Streaming Service: ", ""));
+                selectOption(status, info[3].textContent.replace("Watch Status: ", ""));
+                form.querySelector("button[type='submit']").textContent = "Save Changes";
+                form.scrollIntoView();
+            }
+        });
+        // Select the correct option in a dropdown
+        function selectOption(field, value) {
+            for (let i = 0; i < field.options.length; i++) {
+                if (field.options[i].text === value) {
+                    field.selectedIndex = i;
+                    break;
+                }
+            }
+        }
+        // Update the entry after editing
+        function updateEntry() {
+            const info = editingEntry.querySelectorAll("p");
+            editingEntry.querySelector("h3").textContent = title.value;
+            info[0].textContent = "Type: " + type.options[type.selectedIndex].text;
+            info[1].textContent = "Genre: " + genre.options[genre.selectedIndex].text;
+            info[2].textContent = "Streaming Service: " + service.options[service.selectedIndex].text;
+            info[3].textContent = "Watch Status: " + status.options[status.selectedIndex].text;
+            editingEntry = null;
+            form.querySelector("button[type='submit']").textContent = "Add to Watchlist";
+        }
+        // Search functionality and Filtering functionality
+        function filterEntries() {
+            const searchText = search.value.toLowerCase();
+            const filterValue = filter.value;
+            const entries = watchlistEntries.querySelectorAll(".watchlist-entry");
+            for (let i = 0; i < entries.length; i++) {
+                const entryTitle = entries[i].querySelector("h3").textContent.toLowerCase();
+                const entryStatus = entries[i].querySelectorAll("p")[3].textContent.toLowerCase();
+                const matchesSearch = entryTitle.includes(searchText);
+                const matchesFilter = filterValue === "all" || entryStatus.includes(filterValue);
+                if (matchesSearch && matchesFilter) {
+                    entries[i].style.display = "";
+                } else {
+                    entries[i].style.display = "none";
+                }
+            }
+        }
+        // Add event listeners for search and filter
+        search.addEventListener("input", filterEntries);
+        filter.addEventListener("change", filterEntries);
+        // Update the summary counts
+        function updateSummaryCounts() {
+            const entries = watchlistEntries.querySelectorAll(".watchlist-entry");
+            let want = 0;
+            let watching = 0;
+            let completed = 0;
+            for (let i = 0; i < entries.length; i++) {
+                const watchStatus = entries[i].querySelectorAll("p")[3].textContent.toLowerCase();
+                if (watchStatus.includes("want to watch")) {
+                    want++;
+                } else if (watchStatus.includes("currently watching")) {
+                    watching++;
+                } else if (watchStatus.includes("completed")) {
+                    completed++;
+                }
+            }
+            totalCount.textContent = entries.length;
+            wantCount.textContent = want;
+            watchingCount.textContent = watching;
+            completeCount.textContent = completed;
+        }
+        // Show summary on page load
+        updateSummaryCounts();
+    </script>
+    <script type="module">
+    // My application uses Firebase Authentication to manage user accounts and Firebase Firestore to store watchlist entries.
+    // Import the functions you need from the SDKs you need
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+    import { getFirestore, collection, addDoc, getDocs, query, where, doc, deleteDoc, updateDoc } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+    // TODO: Add SDKs for Firebase products that you want to use
+    // https://firebase.google.com/docs/web/setup#available-libraries
+
+    // Your web app's Firebase configuration
+    const firebaseConfig = {
+        apiKey: "AIzaSyCVdSDCqbDCtuxYXOMpogmdbAwhnuer1io",
+        authDomain: "streaming-watchlist-1e76c.firebaseapp.com",
+        projectId: "streaming-watchlist-1e76c",
+        storageBucket: "streaming-watchlist-1e76c.firebasestorage.app",
+        messagingSenderId: "696016087783",
+        appId: "1:696016087783:web:e02edd3555bbcf15041042"
+    };
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const auth = getAuth(app);
+    // Check if user is logged in
+    onAuthStateChanged(auth, async function(user){
+        if (!user) {
+            window.location.href = "login.html";
+            return;
+        }
+        const q = query(
+            collection(db, "watchlist"),
+            where("userId", "==", user.uid)
+        );
+        const snapshot = await getDocs(q);
+        watchlistEntries.innerHTML = "";
+        snapshot.forEach(function(doc) {
+            addEntry(doc.data(), doc.id);
+        });
+
+        updateSummaryCounts();
+    });
+    window.saveEntry = async function(data) {
+        if (!auth.currentUser) {
+            throw new Error("User not logged in.");
+        }
+        return await addDoc(
+            collection(db, "watchlist"),
+            {
+                ...data,
+                userId: auth.currentUser.uid
+            }
+        );
+    };
+    // Delete entry from Firestore
+    window.deleteEntry = async function(id) {
+        await deleteDoc(doc(db, "watchlist", id));
+    };
+    // Update entry in Firestore
+    window.updateFirebaseEntry = async function(id, data) {
+        await updateDoc(doc(db, "watchlist", id), data);
+    };
+    // Log out of the user's account
+    const logout = document.getElementById("logout");
+    logout.addEventListener("click", async function() {
+        try {
+            await signOut(auth);
+            window.location.href = "login.html";
+        } catch (error) {
+            console.error(error);
+        }
+    });
+</script>
+<!-- Instructions for users to test the application: -->
+<!-- 1. Create an account or log in using an existing account. -->
+<!-- 2. Once logged in, users can access and manage their personal watchlist. -->
+<!-- Additional Information: -->
+<!-- Users can create a new account directly from the login page to test the application. Each account has its own personal watchlist, and newly created accounts will start with an empty watchlist. -->
+<!-- The Log Out button allows users to return to the login page and switch between accounts. -->
+</body>
+</html>
